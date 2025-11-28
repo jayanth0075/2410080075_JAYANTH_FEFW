@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Management System - Add New Internship</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="nav-content">
+        <h1 class="logo">🎓 Internship Manager</h1>
+        <ul class="nav-links">
+          <li><a href="/" class="active">Add Internship</a></li>
+          <li><a href="/manage">Manage Internships</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Add New Internship</h2>
+          <p>Fill in the details to register a new internship</p>
+        </div>
+
+        <form id="internshipForm" class="form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyName">Company Name *</label>
+              <input type="text" id="companyName" name="companyName" placeholder="Enter company name" required>
+              <span class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="internshipTitle">Internship Title *</label>
+              <input type="text" id="internshipTitle" name="internshipTitle" placeholder="e.g., Frontend Developer" required>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="internName">Intern Name *</label>
+              <input type="text" id="internName" name="internName" placeholder="Enter full name" required>
+              <span class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="10 digit number" pattern="[0-9]{10}" required>
+              <span class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Operations">Operations</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="startDate">Start Date *</label>
+              <input type="date" id="startDate" name="startDate" required>
+              <span class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="endDate">End Date *</label>
+              <input type="date" id="endDate" name="endDate" required>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">Location *</label>
+              <input type="text" id="location" name="location" placeholder="City/Office location" required>
+              <span class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="stipend">Monthly Stipend (₹) *</label>
+              <input type="number" id="stipend" name="stipend" placeholder="0" min="0" required>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="status">Status *</label>
+              <select id="status" name="status" required>
+                <option value="Active">Active</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" placeholder="Enter internship description (optional)" rows="4"></textarea>
+              <span class="error-message"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Internship</button>
+        </form>
+      </div>
+
+      <!-- Alert Messages -->
+      <div id="successAlert" class="alert alert-success" style="display: none;">
+        <span class="alert-icon">✓</span>
+        <span id="successMessage">Internship added successfully!</span>
+      </div>
+      <div id="errorAlert" class="alert alert-error" style="display: none;">
+        <span class="alert-icon">✕</span>
+        <span id="errorMessage">Error adding internship</span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2024 Internship Management System. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="addInternship.js"></script>
+</body>
+</html>
